@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment - Test Mode</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="payment-bg">
+
+<div class="payment-container">
+
+    <div class="payment-card">
+
+        <h2 class="title">Secure Payment (Test Mode)</h2>
+
+        <img src="{{ url_for('static', filename='images/' + car.image) }}" class="car-img">
+
+        <div class="summary">
+            <p><strong>Car:</strong> {{ car.name }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ total }}</p>
+        </div>
+
+        <hr>
+
+        <h3>Choose Payment Method</h3>
+
+        <div class="payment-options">
+            <label><input type="radio" name="method" checked> UPI (Test)</label>
+            <label><input type="radio" name="method"> Card (Test)</label>
+            <label><input type="radio" name="method"> Net Banking (Test)</label>
+        </div>
+
+        <div class="buttons">
+            <!-- Razorpay Test Button -->
+            <button id="rzp-button" class="pay-btn">Pay with Razorpay</button>
+
+            <a href="/cancel_payment/{{ booking.id }}">
+                <button class="cancel-btn">Cancel Booking</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Razorpay Test Script -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+var options = {
+    "key": "rzp_test_SHxTI1f3fYIZiQ",  // ⬅️ Replace with YOUR Razorpay Test Key
+    "amount": "{{ total * 100 }}", 
+    "currency": "INR",
+    "name": "Car Rental Service",
+    "description": "Test Transaction",
+    "handler": function (response){
+        window.location.href = "/pay_success/{{ booking.id }}";
+    },
+    "theme": {
+        "color": "#0d6efd"
+    }
+};
+
+var rzp = new Razorpay(options);
+document.getElementById('rzp-button').onclick = function(e){
+    rzp.open();
+    e.preventDefault();
+}
+</script>
+
+</body>
+</html>

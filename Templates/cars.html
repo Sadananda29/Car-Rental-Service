@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Available Cars</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    <h2>🚗 Car Rental</h2>
+</div>
+
+<div id="sidebar" class="sidebar">
+    <a href="/index">Home</a>
+    <a href="/cars">View Cars</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="container1">
+    <h2 class="page-title">Available Cars</h2>
+
+    <div class="car-grid">
+        {% for car in cars %}
+        <div class="car-card">
+            <img src="{{ url_for('static', filename='images/' + car.image) }}">
+            <h3>{{ car.name }}</h3>
+            <p class="price">₹{{ car.price }} / day</p>
+
+            <a href="/book/{{ car.id }}">
+                <button class="book-btn">Book Now</button>
+            </a>
+          
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+function toggleMenu() {
+    var sidebar = document.getElementById("sidebar");
+    sidebar.style.left = sidebar.style.left === "0px" ? "-250px" : "0px";
+}
+</script>
+
+</body>
+</html>

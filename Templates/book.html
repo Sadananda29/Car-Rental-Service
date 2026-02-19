@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book {{ car.name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Simple Navbar -->
+     <div class="simple-navbar">
+        🚗 Car Rental
+    </div>
+
+<div class="booking-wrapper">
+
+    <div class="booking-card">
+
+        <div class="booking-left">
+            <img src="{{ url_for('static', filename='images/' + car.image) }}" 
+                 class="car-image">
+        </div>
+
+        <div class="booking-right">
+            <h2>Book {{ car.name }}</h2>
+            <p class="price">₹{{ car.price }} / day</p>
+
+            <form method="POST">
+                <label>Start Date</label>
+                <input type="date" name="start_date" required>
+
+                <label>End Date</label>
+                <input type="date" name="end_date" required>
+
+                <button type="submit" class="primary-btn">
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

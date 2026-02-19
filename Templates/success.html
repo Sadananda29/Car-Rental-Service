@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Successful</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            font-family: Arial, sans-serif;
+        }
+
+        .success-container {
+            width: 420px;
+            margin: 80px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: pop 0.6s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        h2 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .note {
+            font-size: 16px;
+            color: #333;
+            margin-top: 10px;
+            line-height: 1.4;
+        }
+
+        .btn-home {
+            margin-top: 20px;
+            background: #0d6efd;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-home:hover {
+            background: #0848b5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="success-container">
+    
+    <div class="success-icon">🎉</div>
+
+    <h2>Payment Successful!</h2>
+
+    <p class="note">
+        Thank you for booking with us.  
+        Your payment has been successfully processed.  
+        We hope you enjoy a smooth and comfortable ride! 🚗💨
+    </p>
+
+    <a href="/index">
+        <button class="btn-home">Back to Home</button>
+    </a>
+
+</div>
+
+</body>
+</html>

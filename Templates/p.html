@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container">
+    <h2>Payment Page (Test Mode)</h2>
+
+    <p>Car: {{ car.name }}</p>
+    <p>Total Amount: ₹{{ total }}</p>
+
+    <div style="margin-top:15px;">
+        <label><input type="radio" checked> UPI (Test)</label><br>
+        <label><input type="radio"> Card (Test)</label><br>
+        <label><input type="radio"> Net Banking (Test)</label>
+    </div>
+
+    <br>
+
+    <!-- Fake Pay Button -->
+    <button onclick="fakePayment()" id="payBtn">
+        Pay Now
+    </button>
+
+    <!-- Cancel Button -->
+    <a href="/cars">
+        <button style="background:red; color:white; margin-top:10px;">
+            Cancel Booking
+        </button>
+    </a>
+
+    <p id="status" style="color:green; display:none; margin-top:10px;">
+        Processing Payment...
+    </p>
+</div>
+
+<script>
+function fakePayment() {
+    document.getElementById("status").style.display = "block";
+    document.getElementById("payBtn").disabled = true;
+
+    setTimeout(function() {
+        window.location.href = "/success";
+    }, 2000);  // 2 second fake transaction
+}
+</script>

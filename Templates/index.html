@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Rental</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <h2>🚗 Car Rental </h2>
+    <div>
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+</div>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Welcome to Our Rental Car Service</h1>
+        <p>Book premium cars at affordable prices. Fast, secure & reliable service.</p>
+        <a href="/cars">
+            <button class="primary-btn">View Cars</button>
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
